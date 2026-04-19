@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты | Building Light</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="logo-text">
+                    <span>Building Light</span>
+                    <span>Ваш светлый дом</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="projects.html" class="nav-link active">Проекты</a></li>
+                    <li><a href="calculator.html" class="nav-link">Калькулятор</a></li>
+                    <li><a href="about.html" class="nav-link">О компании</a></li>
+                    <li><a href="contact.html" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin-top: 80px; padding: 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 class="section-title">Наши проекты</h1>
+                <p style="color: #666; max-width: 600px; margin: 1rem auto;">Выбирайте из 20+ проектов в 7 городах России. Каждый проект — уникальное сочетание комфорта, технологий и стиля.</p>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap;">
+                <button onclick="filterProjects('all')" class="btn" style="padding: 0.75rem 1.5rem; background: var(--gradient-primary);">Все проекты</button>
+                <button onclick="filterProjects('construction')" class="btn" style="padding: 0.75rem 1.5rem; background: #f8f9fa; color: #333;">Строящиеся</button>
+                <button onclick="filterProjects('completed')" class="btn" style="padding: 0.75rem 1.5rem; background: #f8f9fa; color: #333;">Сданные</button>
+                <button onclick="filterProjects('Moscow')" class="btn" style="padding: 0.75rem 1.5rem; background: #f8f9fa; color: #333;">Москва</button>
+                <button onclick="filterProjects('Сочи')" class="btn" style="padding: 0.75rem 1.5rem; background: #f8f9fa; color: #333;">Сочи</button>
+            </div>
+            
+            <div class="projects-grid" id="allProjects">
+                <!-- Projects loaded by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="logo" style="margin-bottom: 1.5rem;">
+                    <div class="logo-icon" style="width: 40px; height: 40px;">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span>Building Light</span>
+                        <span>Ваш светлый дом</span>
+                    </div>
+                </div>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 1.5rem;">Создаём будущее для вашей семьи с 2003 года</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="calculator.html">Калькулятор</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Услуги</h3>
+                <ul class="footer-links">
+                    <li><a href="calculator.html">Расчёт ипотеки</a></li>
+                    <li><a href="projects.html">Подбор проекта</a></li>
+                    <li><a href="about.html#mortgage">Ипотека 4.5%</a></li>
+                    <li><a href="about.html#installment">Рассрочка 0%</a></li>
+                    <li><a href="contact.html">Юридическая помощь</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +7 (800) 123-45-67</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> info@buildinglight.ru</li>
+                    <li><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> пн-пт 9:00-20:00</li>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> Москва, ул. Тверская, 25</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© <span id="currentYear">2023</span> Building Light. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <a href="contact.html" class="fab">
+        <i class="fas fa-comments"></i>
+    </a>
+
+    <script src="js/projects-data.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Load all projects
+            if (window.loadAllProjects) {
+                loadAllProjects();
+            }
+        });
+        
+        // Filter projects
+        function filterProjects(filter) {
+            const projects = window.projectsData || [];
+            let filteredProjects = [];
+            
+            if (filter === 'all') {
+                filteredProjects = projects;
+            } else if (filter === 'construction') {
+                filteredProjects = projects.filter(p => p.status === 'construction');
+            } else if (filter === 'completed') {
+                filteredProjects = projects.filter(p => p.status === 'completed');
+            } else {
+                filteredProjects = projects.filter(p => p.city === filter);
+            }
+            
+            const container = document.getElementById('allProjects');
+            if (container) {
+                container.innerHTML = filteredProjects.map(project => `
+                    <div class="card">
+                        <div class="card-image">
+                            <img src="${project.image}" alt="${project.name}" loading="lazy">
+                            <div class="card-badge ${getStatusClass(project.status)}">
+                                ${getStatusText(project.status)}
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">${project.name}</h3>
+                            <p style="color: #666; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                <i class="fas fa-map-marker-alt" style="margin-right: 0.3rem;"></i>
+                                ${project.address}, ${project.city}
+                            </p>
+                            <p class="card-description">${project.description}</p>
+                            
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0;">
+                                ${project.features.map(feature => `
+                                    <span style="background: var(--light); padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; color: #666;">
+                                        ${feature}
+                                    </span>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="card-meta">
+                                <span><i class="fas fa-building"></i> ${project.floors} этажей</span>
+                                <span><i class="fas fa-door-closed"></i> ${project.apartments} квартир</span>
+                                <span><i class="fas fa-car"></i> ${project.has_parking ? 'Есть паркинг' : 'Нет паркинга'}</span>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                                <div>
+                                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent);">
+                                        от ${project.price.toLocaleString()} ₽/м²
+                                    </div>
+                                    <div style="font-size: 0.9rem; color: #666;">Срок сдачи: ${project.completion}</div>
+                                </div>
+                                <a href="calculator.html?project=${project.id}" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">
+                                    <i class="fas fa-calculator"></i> Рассчитать
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
+    <!-- В конце body добавить этот скрипт -->
+<script>
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Load all projects
+        if (window.loadAllProjects) {
+            loadAllProjects();
+        }
+        
+        // Fix for project buttons
+        setTimeout(() => {
+            const projectButtons = document.querySelectorAll('.projects-grid .btn');
+            projectButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!this.href || this.href === '#') {
+                        e.preventDefault();
+                        const projectId = this.getAttribute('data-project-id');
+                        if (projectId) {
+                            window.location.href = `calculator.html?project=${projectId}`;
+                        }
+                    }
+                });
+            });
+        }, 1000);
+    });
+    
+    // Filter projects
+    function filterProjects(filter) {
+        const projects = window.projectsData || [];
+        let filteredProjects = [];
+        
+        if (filter === 'all') {
+            filteredProjects = projects;
+        } else if (filter === 'construction') {
+            filteredProjects = projects.filter(p => p.status === 'construction');
+        } else if (filter === 'completed') {
+            filteredProjects = projects.filter(p => p.status === 'completed');
+        } else {
+            filteredProjects = projects.filter(p => p.city === filter);
+        }
+        
+        const container = document.getElementById('allProjects');
+        if (container) {
+            container.innerHTML = filteredProjects.map(project => `
+                <div class="card">
+                    <div class="card-image">
+                        <img src="${project.image}" alt="${project.name}" loading="lazy">
+                        <div class="card-badge ${getStatusClass(project.status)}">
+                            ${getStatusText(project.status)}
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${project.name}</h3>
+                        <p style="color: #666; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                            <i class="fas fa-map-marker-alt" style="margin-right: 0.3rem;"></i>
+                            ${project.address}, ${project.city}
+                        </p>
+                        <p class="card-description">${project.description}</p>
+                        
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0;">
+                            ${project.features.map(feature => `
+                                <span style="background: var(--light); padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; color: #666;">
+                                    ${feature}
+                                </span>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="card-meta">
+                            <span><i class="fas fa-building"></i> ${project.floors} этажей</span>
+                            <span><i class="fas fa-door-closed"></i> ${project.apartments} квартир</span>
+                            <span><i class="fas fa-car"></i> ${project.has_parking ? 'Есть паркинг' : 'Нет паркинга'}</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                            <div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent);">
+                                    от ${project.price.toLocaleString()} ₽/м²
+                                </div>
+                                <div style="font-size: 0.9rem; color: #666;">Срок сдачи: ${project.completion}</div>
+                            </div>
+                            <a href="calculator.html?project=${project.id}" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">
+                                <i class="fas fa-calculator"></i> Рассчитать
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+</script>
+</body>
+</html>

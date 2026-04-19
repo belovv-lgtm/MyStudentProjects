@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Building Light</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--secondary);
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        #map {
+            height: 400px;
+            border-radius: var(--radius-lg);
+            margin-top: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .branch-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="logo-text">
+                    <span>Building Light</span>
+                    <span>Ваш светлый дом</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="projects.html" class="nav-link">Проекты</a></li>
+                    <li><a href="calculator.html" class="nav-link">Калькулятор</a></li>
+                    <li><a href="about.html" class="nav-link">О компании</a></li>
+                    <li><a href="contact.html" class="nav-link active">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin-top: 80px; padding: 2rem;">
+        <!-- Hero Section -->
+        <section class="hero" style="min-height: 40vh; background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(15, 52, 96, 0.9) 100%), url('https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+            <div class="hero-content">
+                <h1>Наши контакты</h1>
+                <p>Всегда на связи с нашими клиентами</p>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section style="padding: 4rem 2rem;">
+            <div class="container" style="max-width: 1200px; margin: 0 auto;">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2 style="margin-bottom: 2rem; color: var(--primary);">Контактная информация</h2>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3>Телефон</h3>
+                                <p style="font-size: 1.2rem; color: var(--accent); font-weight: 600;">+7 (800) 123-45-67</p>
+                                <p style="color: #666;">Бесплатный звонок по России</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>Электронная почта</h3>
+                                <p style="font-size: 1.2rem; color: var(--accent); font-weight: 600;">info@buildinglight.ru</p>
+                                <p style="color: #666;">Для общих вопросов</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3>Время работы</h3>
+                                <p style="font-size: 1.2rem; color: var(--accent); font-weight: 600;">пн-пт 9:00-20:00</p>
+                                <p style="color: #666;">сб-вс 10:00-18:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Головной офис</h3>
+                                <p style="font-size: 1.1rem; font-weight: 600;">Москва, ул. Тверская, 25</p>
+                                <p style="color: #666;">БЦ "Тверской", 5 этаж</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem;">
+                            <h3>Экстренная связь</h3>
+                            <p style="color: #666;">Для клиентов по вопросам сданных объектов:</p>
+                            <p style="font-size: 1.1rem; color: var(--accent); font-weight: 600;">+7 (495) 234-56-78</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2 style="margin-bottom: 2rem; color: var(--primary);">Обратная связь</h2>
+                        
+                        <form id="contactForm">
+                            <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Ваше имя *</label>
+                                    <input type="text" id="name" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Телефон *</label>
+                                    <input type="tel" id="phone" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Электронная почта</label>
+                                    <input type="email" id="email" class="form-control">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Сообщение *</label>
+                                    <textarea id="message" rows="4" class="form-control" required></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" id="agree" required>
+                                    <span>Я согласен на обработку персональных данных</span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <span id="submitText">Отправить сообщение</span>
+                                <span id="loadingText" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i> Отправка...
+                                </span>
+                            </button>
+                        </form>
+                        
+                        <div id="successMessage" style="display: none; margin-top: 1rem; padding: 1rem; background: #d4edda; color: #155724; border-radius: 8px; text-align: center;">
+                            <i class="fas fa-check-circle"></i> Сообщение успешно отправлено!
+                        </div>
+                        
+                        <div id="errorMessage" style="display: none; margin-top: 1rem; padding: 1rem; background: #f8d7da; color: #721c24; border-radius: 8px; text-align: center;">
+                            <i class="fas fa-exclamation-circle"></i> Пожалуйста, заполните все обязательные поля
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div id="map"></div>
+            </div>
+        </section>
+
+        <!-- Branches -->
+        <section style="padding: 4rem 2rem; background: #f8fafc;">
+            <div class="container" style="max-width: 1200px; margin: 0 auto;">
+                <h2 class="section-title">Наши филиалы</h2>
+                
+                <div class="branches-grid" id="branchesList">
+                    <!-- Branches loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="logo" style="margin-bottom: 1.5rem;">
+                    <div class="logo-icon" style="width: 40px; height: 40px;">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span>Building Light</span>
+                        <span>Ваш светлый дом</span>
+                    </div>
+                </div>
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 1.5rem;">Создаём будущее для вашей семьи с 2003 года</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="calculator.html">Калькулятор</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Услуги</h3>
+                <ul class="footer-links">
+                    <li><a href="calculator.html">Расчёт ипотеки</a></li>
+                    <li><a href="projects.html">Подбор проекта</a></li>
+                    <li><a href="about.html#mortgage">Ипотека 4.5%</a></li>
+                    <li><a href="about.html#installment">Рассрочка 0%</a></li>
+                    <li><a href="contact.html">Юридическая помощь</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> +7 (800) 123-45-67</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> info@buildinglight.ru</li>
+                    <li><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> пн-пт 9:00-20:00</li>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> Москва, ул. Тверская, 25</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© <span id="currentYear">2023</span> Building Light. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <a href="contact.html" class="fab">
+        <i class="fas fa-comments"></i>
+    </a>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Initialize map
+            initMap();
+            
+            // Load branches
+            loadBranches();
+            
+            // Setup contact form
+            setupContactForm();
+        });
+        
+        // Initialize map
+        function initMap() {
+            const map = L.map('map').setView([55.7558, 37.6173], 4);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Add markers for branches
+            const branches = [
+                { city: 'Москва', lat: 55.7558, lng: 37.6173, address: 'ул. Тверская, 25' },
+                { city: 'Санкт-Петербург', lat: 59.9343, lng: 30.3351, address: 'Невский пр., 45' },
+                { city: 'Казань', lat: 55.7961, lng: 49.1064, address: 'ул. Баумана, 78' },
+                { city: 'Екатеринбург', lat: 56.8389, lng: 60.6057, address: 'ул. Ленина, 33' },
+                { city: 'Новосибирск', lat: 55.0302, lng: 82.9204, address: 'Красный проспект, 52' },
+                { city: 'Сочи', lat: 43.5855, lng: 39.7231, address: 'ул. Навагинская, 9' },
+                { city: 'Краснодар', lat: 45.0355, lng: 38.9753, address: 'ул. Красная, 115' }
+            ];
+            
+            branches.forEach(branch => {
+                L.marker([branch.lat, branch.lng])
+                    .addTo(map)
+                    .bindPopup(`<b>${branch.city}</b><br>${branch.address}`);
+            });
+        }
+        
+        // Load branches
+        function loadBranches() {
+            const branches = [
+                {
+                    city: 'Москва',
+                    address: 'ул. Тверская, 25, БЦ "Тверской", 5 этаж',
+                    phone: '+7 (495) 123-45-67',
+                    hours: 'пн-пт 9:00-20:00, сб-вс 10:00-18:00',
+                    manager: 'Иванов Петр Сергеевич'
+                },
+                {
+                    city: 'Санкт-Петербург',
+                    address: 'Невский пр., 45, офис 301',
+                    phone: '+7 (812) 234-56-78',
+                    hours: 'пн-пт 9:00-20:00, сб-вс 10:00-18:00',
+                    manager: 'Смирнова Анна Владимировна'
+                },
+                {
+                    city: 'Казань',
+                    address: 'ул. Баумана, 78, ТЦ "Кольцо", 2 этаж',
+                    phone: '+7 (843) 345-67-89',
+                    hours: 'пн-пт 9:00-19:00, сб 10:00-17:00',
+                    manager: 'Гарифуллин Рамиль Ильдарович'
+                }
+            ];
+            
+            const container = document.getElementById('branchesList');
+            if (container) {
+                container.innerHTML = branches.map(branch => `
+                    <div class="branch-card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">${branch.city}</h3>
+                        <p style="margin-bottom: 0.5rem; color: #666;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--secondary); margin-right: 0.5rem;"></i> 
+                            ${branch.address}
+                        </p>
+                        <p style="margin-bottom: 0.5rem; color: #666;">
+                            <i class="fas fa-phone" style="color: var(--secondary); margin-right: 0.5rem;"></i> 
+                            ${branch.phone}
+                        </p>
+                        <p style="margin-bottom: 0.5rem; color: #666;">
+                            <i class="fas fa-clock" style="color: var(--secondary); margin-right: 0.5rem;"></i> 
+                            ${branch.hours}
+                        </p>
+                        <p style="margin-top: 1rem; color: #333;">
+                            <strong>Руководитель:</strong> ${branch.manager}
+                        </p>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // Setup contact form
+        function setupContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            const submitText = document.getElementById('submitText');
+            const loadingText = document.getElementById('loadingText');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (!contactForm) return;
+            
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Validate form
+                if (!contactForm.checkValidity()) {
+                    errorMessage.style.display = 'block';
+                    setTimeout(() => {
+                        errorMessage.style.display = 'none';
+                    }, 3000);
+                    return;
+                }
+                
+                // Show loading state
+                submitText.style.display = 'none';
+                loadingText.style.display = 'inline';
+                
+                try {
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    contactForm.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    errorMessage.textContent = 'Ошибка отправки. Попробуйте позже.';
+                    errorMessage.style.display = 'block';
+                } finally {
+                    // Hide loading state
+                    submitText.style.display = 'inline';
+                    loadingText.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
